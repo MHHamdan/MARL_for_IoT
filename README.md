@@ -229,12 +229,11 @@ reward_weights:
 
 ```bibtex
 @inproceedings{hamdan2026marliotp,
-  title={MARL-IoTP: Heterogeneous Multi-Agent Learning for
-         Perception-Aware Edge Orchestration},
-  author={Hamdan, Mohammad H. and [Co-authors]},
-  booktitle={International Conference on Pattern Recognition
-             and Artificial Intelligence (ICPRAI)},
-  year={2026}
+  title={MARL-IoTP: Heterogeneous Multi-Agent Learning for Perception-Aware Edge Orchestration},
+  author={Hamdan, Mohammed and Bali, Ahmed and Ghaleb, Fares and Cheriet, Mohamed},
+  booktitle={International Conference on Pattern Recognition and Artificial Intelligence (ICPRAI)},
+  year={2026},
+  publisher={Springer}
 }
 ```
 
