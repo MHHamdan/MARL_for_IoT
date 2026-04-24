@@ -4,7 +4,7 @@
 A heterogenous Multi-Agent Reinforcement Learning framework for joint optimization of perception model selection and resource orchestration in IoT edge computing environments.
 =======
 A heterogeneous multi-agent reinforcement learning framework that jointly optimizes perception model selection at IoT devices and computational resource orchestration at edge servers, achieving perception-aware task offloading through learned inter-agent communication.
->>>>>>> 0f54a6f (updated docs)
+>>>>>>> 
 
 ## Overview
 
