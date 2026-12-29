@@ -16,7 +16,7 @@ It demonstrates the core thesis:
 
 ## Narrated walkthrough video
 
-[`assets/marl_iotp_demo.mp4`](assets/marl_iotp_demo.mp4) — a 3-minute narrated tour rendered directly from this simulator by
+[`assets/marl_iotp_demo.mp4`](assets/marl_iotp_demo.mp4) — a 3.5-minute narrated tour rendered directly from this simulator by
 [`scripts/render_marl_iotp_video.py`](../../scripts/render_marl_iotp_video.py).
 
 ---

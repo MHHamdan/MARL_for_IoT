@@ -120,7 +120,8 @@ def _tts_elevenlabs(text: str, out: Path, key: str, voice: str) -> None:
         data=json.dumps({
             "text": text,
             "model_id": "eleven_multilingual_v2",
-            "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.15},
+            "voice_settings": {"stability": 0.55, "similarity_boost": 0.8, "style": 0.1,
+                               "use_speaker_boost": True},
         }).encode(),
         headers={"xi-api-key": key, "Content-Type": "application/json"},
     )
@@ -156,7 +157,29 @@ def _cached(tts: Callable[[str, Path], None], tag: str, retries: int = 6) -> Cal
     return run
 
 
+# How acronyms should be spoken (captions keep the written form).
+_SPOKEN = [
+    ("MARL-IoTP", "Marl I.O.T.P."),
+    ("MARL for IoT", "Marl for I.O.T."),
+    ("MADDPG", "M.A.D.D.P.G."),
+    ("MAPPO", "MAP-oh"),
+    ("IPPO", "I.P.P.O."),
+    ("IoT", "I.O.T."),
+]
+
+
+def _spoken(text: str) -> str:
+    for written, said in _SPOKEN:
+        text = text.replace(written, said)
+    return text
+
+
 def pick_tts(args) -> Callable[[str, Path], None]:
+    tts = _pick_backend(args)
+    return lambda t, o: tts(_spoken(t), o)
+
+
+def _pick_backend(args) -> Callable[[str, Path], None]:
     key = _elevenlabs_key()
     if key and args.tts in ("auto", "elevenlabs"):
         probe = Path(tempfile.mkstemp(suffix=".mp3")[1])
@@ -553,7 +576,7 @@ def main() -> None:
     ap.add_argument("--gif", default="demo/marl_iotp_live/assets/marl_iotp_demo_preview.gif",
                     help="short README preview GIF ('' to skip)")
     ap.add_argument("--tts", choices=["auto", "elevenlabs", "edge"], default="auto")
-    ap.add_argument("--eleven-voice", default="JBFqnCBsd6RMkjVDRZzb")   # "George"
+    ap.add_argument("--eleven-voice", default="onwK4e9ZLuTAKqWW03F9")   # "Daniel", steady broadcaster
     ap.add_argument("--edge-voice", default="en-US-AndrewMultilingualNeural")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--steps", type=int, default=120)
