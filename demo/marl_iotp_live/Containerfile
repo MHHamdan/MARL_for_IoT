@@ -1,0 +1,48 @@
+# MARL-IoTP Live Demo — Containerfile
+# Builds a CPU-only Podman/Docker image for the conference demo.
+#
+# Build:
+#   podman build -f demo/marl_iotp_live/Containerfile -t marl-iotp-demo .
+#
+# Run (Streamlit dashboard):
+#   podman run --rm -p 8501:8501 marl-iotp-demo
+#
+# Run (terminal fallback):
+#   podman run --rm marl-iotp-demo python -m demo.marl_iotp_live.cli --scenario congestion --steps 120 --seed 42
+
+FROM python:3.11-slim
+
+LABEL maintainer="MARL-IoTP Demo" \
+      description="Live illustrative simulator — not real-time neural-network execution"
+
+# ── system deps ────────────────────────────────────────────────────────────────
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# ensure `demo.marl_iotp_live` is importable as an absolute package
+ENV PYTHONPATH=/app
+
+# ── Python dependencies ────────────────────────────────────────────────────────
+COPY demo/marl_iotp_live/requirements.txt /app/demo/marl_iotp_live/requirements.txt
+RUN pip install --no-cache-dir -r /app/demo/marl_iotp_live/requirements.txt
+
+# ── copy source ────────────────────────────────────────────────────────────────
+COPY demo/ /app/demo/
+
+# make the repo root a package so `demo.marl_iotp_live` imports work
+RUN touch /app/__init__.py
+
+# ── streamlit config ───────────────────────────────────────────────────────────
+RUN mkdir -p /root/.streamlit
+RUN printf '[server]\nheadless = true\nport = 8501\naddress = "0.0.0.0"\nenableCORS = false\nenableXsrfProtection = false\n\n[browser]\ngatherUsageStats = false\n' \
+    > /root/.streamlit/config.toml
+
+EXPOSE 8501
+
+# default: launch Streamlit dashboard
+CMD ["streamlit", "run", "demo/marl_iotp_live/app.py", \
+     "--server.port=8501", \
+     "--server.address=0.0.0.0"]
