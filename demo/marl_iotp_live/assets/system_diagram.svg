@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MARL-IoTP System Diagram
+  Illustrative diagram for conference presentation.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380"
+     font-family="'Segoe UI', Arial, sans-serif">
+
+  <!-- background -->
+  <rect width="900" height="380" fill="#0f1117" rx="12"/>
+
+  <!-- title -->
+  <text x="450" y="36" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="bold">
+    MARL-IoTP: Perception-Aware Edge Orchestration
+  </text>
+  <text x="450" y="56" text-anchor="middle" fill="#888888" font-size="11">
+    Live illustrative simulator — not real-time neural-network execution
+  </text>
+
+  <!-- ── IoT Devices zone ── -->
+  <rect x="20" y="75" width="210" height="270" rx="10" fill="#1a1e2e" stroke="#4a6fa5" stroke-width="1.5"/>
+  <text x="125" y="98" text-anchor="middle" fill="#7fa8d4" font-size="13" font-weight="bold">IoT Devices</text>
+
+  <!-- device boxes -->
+  <g fill="#252a3d" stroke="#4a6fa5" stroke-width="1">
+    <rect x="35"  y="108" width="180" height="34" rx="6"/>
+    <rect x="35"  y="150" width="180" height="34" rx="6"/>
+    <rect x="35"  y="192" width="180" height="34" rx="6"/>
+    <rect x="35"  y="234" width="180" height="34" rx="6"/>
+    <rect x="35"  y="276" width="180" height="34" rx="6"/>
+  </g>
+  <text x="125" y="129" text-anchor="middle" fill="#c0cfe8" font-size="11">Device 1 · SNR 18 dB</text>
+  <text x="125" y="171" text-anchor="middle" fill="#c0cfe8" font-size="11">Device 2 · SNR 15 dB</text>
+  <text x="125" y="213" text-anchor="middle" fill="#c0cfe8" font-size="11">Device 3 · SNR 9 dB ⚠</text>
+  <text x="125" y="255" text-anchor="middle" fill="#c0cfe8" font-size="11">Device 4 · SNR 20 dB</text>
+  <text x="125" y="293" text-anchor="middle" fill="#c0cfe8" font-size="11">… Device N</text>
+
+  <!-- model labels -->
+  <text x="125" y="143" text-anchor="middle" fill="#00cc96" font-size="9">ResNet-Edge → edge</text>
+  <text x="125" y="185" text-anchor="middle" fill="#00cc96" font-size="9">MobileNet-Large → edge</text>
+  <text x="125" y="227" text-anchor="middle" fill="#ffa500" font-size="9">MobileNet-Tiny → local ⚡</text>
+  <text x="125" y="269" text-anchor="middle" fill="#00cc96" font-size="9">ResNet-Edge → edge</text>
+  <text x="125" y="307" text-anchor="middle" fill="#888" font-size="9">…</text>
+
+  <!-- WiFi arrows to edge -->
+  <g stroke="#4a9eff" stroke-width="1.5" fill="none" stroke-dasharray="5,3">
+    <line x1="215" y1="125" x2="350" y2="155"/>
+    <line x1="215" y1="167" x2="350" y2="175"/>
+    <line x1="215" y1="251" x2="350" y2="195"/>
+  </g>
+  <!-- local arrow (self) -->
+  <g stroke="#ffa500" stroke-width="1.5" fill="none">
+    <path d="M 215 209 Q 270 209 270 240 Q 270 271 215 271" stroke-dasharray="4,3"/>
+    <polygon points="215,271 222,266 222,276" fill="#ffa500"/>
+  </g>
+
+  <!-- WiFi label -->
+  <text x="275" y="135" fill="#4a9eff" font-size="10">WiFi</text>
+  <text x="275" y="147" fill="#4a9eff" font-size="10">offload</text>
+
+  <!-- ── Edge Servers zone ── -->
+  <rect x="340" y="75" width="220" height="270" rx="10" fill="#1a2e1e" stroke="#4a9a5a" stroke-width="1.5"/>
+  <text x="450" y="98" text-anchor="middle" fill="#7fd49a" font-size="13" font-weight="bold">Edge Servers</text>
+
+  <!-- server boxes -->
+  <g fill="#1e3028" stroke="#4a9a5a" stroke-width="1">
+    <rect x="355" y="108" width="190" height="64" rx="6"/>
+    <rect x="355" y="182" width="190" height="64" rx="6"/>
+    <rect x="355" y="256" width="190" height="64" rx="6"/>
+  </g>
+  <text x="450" y="128" text-anchor="middle" fill="#a0d4b0" font-size="11">Server 1</text>
+  <text x="450" y="143" text-anchor="middle" fill="#a0d4b0" font-size="10">Load: 38%  ████░░░░░░</text>
+  <text x="450" y="158" text-anchor="middle" fill="#00cc96" font-size="9">✓ accepting tasks</text>
+
+  <text x="450" y="202" text-anchor="middle" fill="#a0d4b0" font-size="11">Server 2</text>
+  <text x="450" y="217" text-anchor="middle" fill="#a0d4b0" font-size="10">Load: 72%  ███████░░░</text>
+  <text x="450" y="232" text-anchor="middle" fill="#ffa500" font-size="9">⚠ moderate congestion</text>
+
+  <text x="450" y="276" text-anchor="middle" fill="#a0d4b0" font-size="11">Server K</text>
+  <text x="450" y="291" text-anchor="middle" fill="#a0d4b0" font-size="10">Load: 25%  ██░░░░░░░░</text>
+  <text x="450" y="306" text-anchor="middle" fill="#00cc96" font-size="9">✓ available</text>
+
+  <!-- coordination arrow (between servers) -->
+  <g stroke="#7fd49a" stroke-width="1.2" fill="none" stroke-dasharray="3,3">
+    <line x1="450" y1="172" x2="450" y2="182"/>
+    <line x1="450" y1="246" x2="450" y2="256"/>
+  </g>
+  <text x="565" y="210" fill="#7fd49a" font-size="9" text-anchor="middle">attention</text>
+  <text x="565" y="222" fill="#7fd49a" font-size="9" text-anchor="middle">weights</text>
+
+  <!-- WAN arrow to cloud -->
+  <g stroke="#a060e0" stroke-width="2" fill="none">
+    <line x1="560" y1="210" x2="668" y2="210"/>
+    <polygon points="668,210 660,205 660,215" fill="#a060e0"/>
+  </g>
+  <text x="612" y="202" text-anchor="middle" fill="#a060e0" font-size="10">WAN</text>
+
+  <!-- ── Cloud zone ── -->
+  <rect x="668" y="140" width="200" height="140" rx="10" fill="#1e1a2e" stroke="#7050c0" stroke-width="1.5"/>
+  <text x="768" y="163" text-anchor="middle" fill="#b090e0" font-size="13" font-weight="bold">Cloud Backend</text>
+  <text x="768" y="185" text-anchor="middle" fill="#9070c0" font-size="11">Unlimited capacity</text>
+  <text x="768" y="205" text-anchor="middle" fill="#9070c0" font-size="11">High latency (50–90 ms)</text>
+  <text x="768" y="230" text-anchor="middle" fill="#c090ff" font-size="10">Fallback for heavy models</text>
+  <text x="768" y="248" text-anchor="middle" fill="#c090ff" font-size="10">when edge is saturated</text>
+  <text x="768" y="268" text-anchor="middle" fill="#7050c0" font-size="10">ResNet-Edge → cloud ☁</text>
+
+  <!-- ── Metrics strip ── -->
+  <rect x="20" y="355" width="860" height="1" fill="#333"/>
+
+  <!-- model legend -->
+  <g font-size="10" fill="#888">
+    <text x="30"  y="372">Models:</text>
+    <rect x="80"  y="362" width="10" height="10" fill="#ef553b"/>
+    <text x="95"  y="372">Tiny (50M)</text>
+    <rect x="165" y="362" width="10" height="10" fill="#ffa500"/>
+    <text x="180" y="372">Small (150M)</text>
+    <rect x="265" y="362" width="10" height="10" fill="#636efa"/>
+    <text x="280" y="372">Large (300M)</text>
+    <rect x="360" y="362" width="10" height="10" fill="#00cc96"/>
+    <text x="375" y="372">ResNet-Edge (500M)</text>
+  </g>
+
+</svg>
