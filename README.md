@@ -6,7 +6,7 @@ A heterogeneous multi-agent reinforcement learning framework that jointly optimi
 
 ---
 
-## ▶ Watch the live simulation (3.5 min, narrated)
+## ▶ Watch the live simulation (3 min, narrated in the author's voice)
 
 <p align="center">
   <a href="demo/marl_iotp_live/assets/marl_iotp_demo.mp4">

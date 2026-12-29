@@ -120,7 +120,7 @@ def _tts_elevenlabs(text: str, out: Path, key: str, voice: str) -> None:
         data=json.dumps({
             "text": text,
             "model_id": "eleven_multilingual_v2",
-            "voice_settings": {"stability": 0.55, "similarity_boost": 0.8, "style": 0.1,
+            "voice_settings": {"stability": 0.5, "similarity_boost": 0.9, "style": 0.0,
                                "use_speaker_boost": True},
         }).encode(),
         headers={"xi-api-key": key, "Content-Type": "application/json"},
@@ -576,7 +576,7 @@ def main() -> None:
     ap.add_argument("--gif", default="demo/marl_iotp_live/assets/marl_iotp_demo_preview.gif",
                     help="short README preview GIF ('' to skip)")
     ap.add_argument("--tts", choices=["auto", "elevenlabs", "edge"], default="auto")
-    ap.add_argument("--eleven-voice", default="onwK4e9ZLuTAKqWW03F9")   # "Daniel", steady broadcaster
+    ap.add_argument("--eleven-voice", default="GA8L16Mx85sgn4zA2xDQ")   # "mh", author's cloned voice
     ap.add_argument("--edge-voice", default="en-US-AndrewMultilingualNeural")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--steps", type=int, default=120)
