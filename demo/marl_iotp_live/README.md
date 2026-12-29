@@ -432,10 +432,12 @@ scripts/
 
 ## Paper reference
 
-```
-@inproceedings{marl-iotp,
-  title  = {MARL-IoTP: Perception-Aware Multi-Agent Reinforcement Learning for IoT Edge Orchestration},
-  author = {Hamdan, MH and colleagues},
-  year   = {2025},
+```bibtex
+@inproceedings{hamdan2026marliotp,
+  title={MARL-IoTP: Heterogeneous Multi-Agent Learning for Perception-Aware Edge Orchestration},
+  author={Hamdan, Mohammed and Bali, Ahmed and Ghaleb, Fares and Cheriet, Mohamed},
+  booktitle={International Conference on Pattern Recognition and Artificial Intelligence (ICPRAI)},
+  year={2026},
+  publisher={Springer}
 }
 ```
